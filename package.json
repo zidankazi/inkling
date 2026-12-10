@@ -1,0 +1,28 @@
+{
+  "name": "inkling",
+  "license": "MIT",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "syntax highlighting for any language from one tiny model",
+  "scripts": {
+    "test": "node --test 'test/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "corpus": "node data/fetch-corpus.ts",
+    "dataset": "node data/build-dataset.ts",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/prismjs": "1.26.6",
+    "@webgpu/types": "^0.1.74",
+    "esbuild": "0.28.2",
+    "highlight.js": "11.12.0",
+    "prismjs": "1.30.0",
+    "shiki": "^4.6.1",
+    "typescript": "^7.0.2",
+    "vite": "8.4.1",
+    "webgpu": "0.6.2"
+  }
+}

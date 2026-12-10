@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inkling</title>
+    <meta name="description" content="Syntax highlighting without grammars. A small model guesses what each token is, in any language, in your browser on your GPU." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.zidankazi.com/inkling/" />
+    <meta property="og:title" content="Inkling" />
+    <meta property="og:description" content="Syntax highlighting without grammars. A 29 KB model that runs in your browser, on your GPU." />
+    <meta property="og:image" content="https://www.zidankazi.com/inkling/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Inkling: code in TypeScript, Python, Rust and Go, highlighted by one model" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400..600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Inkling</h1>
+          <p class="muted">Syntax highlighting without grammars</p>
+        </div>
+        <a target="_blank" rel="noopener noreferrer" class="gh" href="https://github.com/zidankazi/inkling" aria-label="Inkling on GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+              />
+            </svg>
+          </a>
+      </header>
+
+      <div class="intro">
+        <p>
+          Inkling highlights code without being told what language it is. A 29&nbsp;KB model reads the code and labels
+          each token as a keyword, string, comment and so on. It runs in your browser, on your GPU.
+        </p>
+        <p>
+          Every label in its training data came from <a target="_blank" rel="noopener noreferrer" href="https://shiki.style" class="term" data-term="shiki">Shiki</a>, a highlighter that uses VS Code’s
+          grammars. I had Shiki highlight about 13,000 files and trained the model to give the same answers. Shiki
+          needs a hand-written grammar for each language, and each one adds to the download. Inkling uses the same
+          model for all of them.
+        </p>
+        <p>
+          Try a sample below, edit it, or paste your own code. The three in italics are languages it never saw in
+          training.
+        </p>
+      </div>
+
+      <section class="demo" aria-label="Demo">
+        <div class="bar">
+          <div class="tabs" id="tabs" role="tablist" aria-label="Samples"></div>
+          <button id="clear" type="button">Clear</button>
+        </div>
+        <div class="editor">
+          <pre id="out" aria-hidden="true"></pre>
+          <textarea
+            id="src"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Code"
+            placeholder="Paste or type code in any language"
+          ></textarea>
+        </div>
+        <div class="status">
+          <ul class="legend" id="legend" aria-label="Colors">
+            <li class="t-keyword">keyword</li>
+            <li class="t-type">type</li>
+            <li class="t-function">function</li>
+            <li class="t-string">string</li>
+            <li class="t-number">number</li>
+            <li class="t-comment">comment</li>
+            <li class="miss" hidden>differs from Shiki</li>
+          </ul>
+          <button id="compare" type="button" aria-pressed="false">Compare with Shiki</button>
+        </div>
+        <p class="stats" id="stats" aria-live="polite">Loading the model</p>
+      </section>
+
+      <section class="bench">
+        <h2 id="benchmarks">Benchmarks<a class="anchor" href="#benchmarks" aria-label="Link to this section">#</a></h2>
+
+        <figure>
+          <figcaption>
+            <span>Token accuracy against <span class="term" data-term="shiki" tabindex="0">Shiki</span></span>
+            <span class="muted">Higher is better</span>
+          </figcaption>
+          <div class="bars" id="chart-accuracy"></div>
+          <p class="note" id="note-accuracy"></p>
+        </figure>
+
+        <figure>
+          <figcaption>
+            <span>Time to highlight 5&nbsp;million characters</span>
+            <span class="muted">Lower is better</span>
+          </figcaption>
+          <div class="bars" id="chart-speed"></div>
+          <p class="note" id="note-speed"></p>
+        </figure>
+
+        <figure>
+          <figcaption>
+            <span>Size to ship, compressed</span>
+            <span class="muted">Lower is better</span>
+          </figcaption>
+          <div class="bars" id="chart-size"></div>
+          <p class="note" id="note-size"></p>
+        </figure>
+
+        <figure>
+          <figcaption>
+            <span>Token accuracy by language</span>
+            <span class="key muted" aria-hidden="true"
+              ><i class="dot ink"></i>Inkling <i class="dot prism"></i>Prism <i class="dot hljs"></i>highlight.js</span
+            >
+          </figcaption>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <button class="more" id="show-table" type="button" aria-expanded="false" aria-controls="langs-wrap">Show the numbers</button>
+          <div class="reveal" id="langs-wrap" inert>
+            <div>
+              <table id="langs">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Inkling</th>
+                    <th><span class="term" data-term="prism" tabindex="0">Prism</span></th>
+                    <th><span class="term" data-term="hljs" tabindex="0">highlight.js</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <article>
+        <h2 id="learning-from-shiki">Learning from Shiki<a class="anchor" href="#learning-from-shiki" aria-label="Link to this section">#</a></h2>
+        <p>
+          Shiki reads code with <span class="term" data-term="textmate" tabindex="0">TextMate grammars</span>, the same ones VS Code uses. Each is a file of
+          regular expressions that people write and fix by hand, sometimes for years. That care is what makes Shiki
+          a good teacher.
+        </p>
+        <p>
+          The 13,000 files come from 52 open source repositories. Shiki colors each token by its grammar’s scope
+          names, and I turned those into 11 labels. That gave 9&nbsp;million labeled tokens, and training on them takes
+          about 10&nbsp;minutes on a MacBook.
+        </p>
+        <p>
+          The test files come from different repositories than the training files. Splitting by file would have been
+          easier, but files from the same project share names and boilerplate, so part of the score would have been
+          memory. Eight languages never appear in training at all: Elixir, Zig, Dart, Objective-C, PowerShell, Erlang, Julia
+          and Nim. Their scores show how it handles a language it has never seen.
+        </p>
+
+        <h2 id="no-grammar">No grammar, no vocabulary<a class="anchor" href="#no-grammar" aria-label="Link to this section">#</a></h2>
+        <p>
+          Every language goes through the same tokenizer. It splits text into words, numbers, single symbols and
+          newlines, and that’s all it knows about syntax. Spaces aren’t tokens. They become a flag on whatever comes
+          next.
+        </p>
+        <p>
+          A model that reads any language can’t keep a list of words, because every language brings new ones. So each
+          token gets hashed twice, into two tables of 512&nbsp;rows. Two different words can share a row in one table, but
+          they almost never share both.
+        </p>
+        <figure class="tokens" id="tokens" aria-label="One line of code as the model sees it"></figure>
+        <p class="example">
+          That’s one line, the way the model gets it. <code>getName</code> lands in rows <b id="hash-a">336</b> and
+          <b id="hash-b">340</b>, and its shape number says it’s a camelCase word, 5 to 8 characters long, with no
+          space before it. The model gets those three numbers and never sees the letters.
+        </p>
+
+        <h2 id="seeing-far">Seeing far without looking everywhere<a class="anchor" href="#seeing-far" aria-label="Link to this section">#</a></h2>
+        <p>
+          To label <code>getName</code>, it helps to know what’s around it. Is it followed by <code>(</code>? Did a
+          comment open 40&nbsp;tokens ago? The model has 8 layers, and each one looks at a token and the two tokens next to
+          it, but “next to” stretches with each layer: 1 token away, then 2, then 4, up to 128.
+        </p>
+        <figure class="reach" id="reach" aria-label="How far one token can see after each layer"></figure>
+        <p>
+          After all 8 layers, each token can see 255&nbsp;tokens in either direction. Halfway up, the model also averages
+          every token in the file and mixes that back in. That’s the only place the whole file shows up, and it’s how
+          the model works out what kind of file it’s reading.
+        </p>
+        <p>
+          There’s no attention and no recurrence, so a GPU can work on every token in a layer at once.
+        </p>
+
+        <h2 id="fast">Making it fast<a class="anchor" href="#fast" aria-label="Link to this section">#</a></h2>
+        <p>
+          My first <span class="term" data-term="webgpu" tabindex="0">WebGPU</span> version took 1.7&nbsp;seconds on 5&nbsp;million characters. I’d split the work too finely: every token
+          got 32 threads, and all 32 went to memory for the same neighboring tokens.
+        </p>
+        <p>
+          So I gave each token one thread instead. It fetches its two neighbors once, then does the whole layer in
+          one go: rescale the three tokens, mix them through a grid of weights, drop the negatives, mix once more,
+          and add the result to what the token started with. That’s about 4,000 multiplications per token, and
+          nothing touches memory until the end. Then I had it read 4 numbers at a time instead of 1. That got it to
+          about 280&nbsp;ms, and half of that is the tokenizer, which still runs on the CPU.
+        </p>
+
+        <h2 id="small">Making it small<a class="anchor" href="#small" aria-label="Link to this section">#</a></h2>
+        <p>
+          The first version shipped 308&nbsp;KB of weights, more than Shiki with six languages. Nearly all of it was the
+          two hash tables. Here’s how it got to 29&nbsp;KB:
+        </p>
+        <figure class="shrink" id="shrink" aria-label="Weight size and accuracy at each step"></figure>
+        <p>
+          Fewer rows barely mattered, and the model did slightly better on Elixir, Zig and Dart with them. Fewer
+          channels hurt: at 16 instead of 32 it lost almost 3 points. So the tables shrank and the channels stayed.
+        </p>
+        <p>
+          Rounding to 8&nbsp;bits changed nothing, but 4&nbsp;bits cost more than a point. Two ideas from Shu Ding’s
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/vercel-labs/gpu-lexer/blob/main/architecture.md">notes on gpu-lexer</a>
+          fixed that. Compression only cares how many different values show up, so one scale for a whole table beats
+          one per row. And a model that trains with its weights already rounded learns to work around the rounding.
+        </p>
+        <p>
+          Prism and highlight.js are still smaller, but they grow with every language you add, and Inkling doesn’t.
+        </p>
+
+        <h2 id="wrong">Where it’s wrong<a class="anchor" href="#wrong" aria-label="Link to this section">#</a></h2>
+        <p>
+          In the Elixir sample above, it misses that <code>defmodule</code> and <code>defstruct</code> are keywords.
+          Markdown is its weakest trained language, at 74% where highlight.js gets 97%, and it’s the one that got
+          worse when the tables shrank.
+        </p>
+        <p>
+          On languages it never saw, it holds up when they look like something it knows. Dart, Nim and Julia score
+          above highlight.js. Erlang, PowerShell and Elixir are its worst, around 70%. Prism
+          beats it on all eight, because someone wrote a grammar for each.
+        </p>
+        <figure class="mistakes" id="mistakes" aria-label="Two languages it never saw, highlighted live"></figure>
+        <p>
+          In Objective-C, the parts that are plain C come out fine. The parts only Objective-C has don’t: it
+          leaves method names like <code>addItem:</code> plain. Erlang starts comments with <code>%</code>, which
+          almost nothing it trained on does, so it reads them as code.
+        </p>
+        <p>
+          Every accuracy on this page is measured against Shiki. When Prism or highlight.js colors something
+          differently from Shiki, it loses the point even if its choice is reasonable. I also chose how each library’s
+          class names map onto the 11 labels, and a different mapping would move the numbers. The code is in
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/zidankazi/inkling/tree/main/bench">bench/</a>.
+        </p>
+      </article>
+
+      <footer class="muted">
+        <a target="_blank" rel="noopener noreferrer" href="https://zidankazi.com">Zidan Kazi</a>
+        <span>Inspired by <a target="_blank" rel="noopener noreferrer" href="https://github.com/vercel-labs/gpu-lexer">gpu-lexer</a></span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+{
+  "accuracy": {
+    "date": "2026-12-09",
+    "method": "token agreement with shiki on held-out repos, mean over languages",
+    "seen": {
+      "inkling": 92.9,
+      "prism": 83.2,
+      "highlight.js": 83.1
+    },
+    "unseen": {
+      "inkling": 78.5,
+      "prism": 89.1,
+      "highlight.js": 83
+    },
+    "languages": {
+      "json": {
+        "tokens": 32973,
+        "unseen": false,
+        "inkling": 96.9,
+        "prism": 68.9,
+        "highlight.js": 75.7
+      },
+      "yaml": {
+        "tokens": 13832,
+        "unseen": false,
+        "inkling": 96.1,
+        "prism": 44.8,
+        "highlight.js": 67.9
+      },
+      "markdown": {
+        "tokens": 47666,
+        "unseen": false,
+        "inkling": 73.6,
+        "prism": 45.7,
+        "highlight.js": 96.5
+      },
+      "typescript": {
+        "tokens": 42498,
+        "unseen": false,
+        "inkling": 95.4,
+        "prism": 85.5,
+        "highlight.js": 76.6
+      },
+      "javascript": {
+        "tokens": 31061,
+        "unseen": false,
+        "inkling": 98.6,
+        "prism": 92.3,
+        "highlight.js": 88.1
+      },
+      "css": {
+        "tokens": 8442,
+        "unseen": false,
+        "inkling": 88.1,
+        "prism": 71.8,
+        "highlight.js": 91
+      },
+      "html": {
+        "tokens": 14948,
+        "unseen": false,
+        "inkling": 92.7,
+        "prism": 88.8,
+        "highlight.js": 93.8
+      },
+      "tsx": {
+        "tokens": 33378,
+        "unseen": false,
+        "inkling": 94.7,
+        "prism": 85.4,
+        "highlight.js": 82
+      },
+      "python": {
+        "tokens": 50396,
+        "unseen": false,
+        "inkling": 96.8,
+        "prism": 91.9,
+        "highlight.js": 80
+      },
+      "go": {
+        "tokens": 63405,
+        "unseen": false,
+        "inkling": 91.9,
+        "prism": 94,
+        "highlight.js": 87.8
+      },
+      "rust": {
+        "tokens": 50895,
+        "unseen": false,
+        "inkling": 95.6,
+        "prism": 76.7,
+        "highlight.js": 71.5
+      },
+      "shellscript": {
+        "tokens": 29823,
+        "unseen": false,
+        "inkling": 87.1,
+        "prism": 76.5,
+        "highlight.js": 71
+      },
+      "c": {
+        "tokens": 52971,
+        "unseen": false,
+        "inkling": 94.8,
+        "prism": 91,
+        "highlight.js": 80.8
+      },
+      "cpp": {
+        "tokens": 51463,
+        "unseen": false,
+        "inkling": 93,
+        "prism": 88.1,
+        "highlight.js": 86.4
+      },
+      "powershell": {
+        "tokens": 43835,
+        "unseen": true,
+        "inkling": 70.4,
+        "prism": 87.5,
+        "highlight.js": 82.5
+      },
+      "java": {
+        "tokens": 45548,
+        "unseen": false,
+        "inkling": 93.7,
+        "prism": 88.1,
+        "highlight.js": 82.7
+      },
+      "kotlin": {
+        "tokens": 38539,
+        "unseen": false,
+        "inkling": 96,
+        "prism": 93.7,
+        "highlight.js": 84.7
+      },
+      "csharp": {
+        "tokens": 24833,
+        "unseen": false,
+        "inkling": 94.1,
+        "prism": 94.3,
+        "highlight.js": 80.7
+      },
+      "swift": {
+        "tokens": 46247,
+        "unseen": false,
+        "inkling": 88.9,
+        "prism": 93.2,
+        "highlight.js": 92
+      },
+      "ruby": {
+        "tokens": 50641,
+        "unseen": false,
+        "inkling": 89.9,
+        "prism": 85.5,
+        "highlight.js": 86
+      },
+      "php": {
+        "tokens": 25541,
+        "unseen": false,
+        "inkling": 95.7,
+        "prism": 95.1,
+        "highlight.js": 83.9
+      },
+      "lua": {
+        "tokens": 29252,
+        "unseen": false,
+        "inkling": 97,
+        "prism": 96.9,
+        "highlight.js": 85.8
+      },
+      "elixir": {
+        "tokens": 49372,
+        "unseen": true,
+        "inkling": 69.9,
+        "prism": 83.9,
+        "highlight.js": 79
+      },
+      "zig": {
+        "tokens": 48072,
+        "unseen": true,
+        "inkling": 88.3,
+        "prism": 96.6,
+        "highlight.js": null
+      },
+      "dart": {
+        "tokens": 34903,
+        "unseen": true,
+        "inkling": 92.6,
+        "prism": 95.9,
+        "highlight.js": 91.9
+      },
+      "objective-c": {
+        "tokens": 35903,
+        "unseen": true,
+        "inkling": 76.5,
+        "prism": 84.9,
+        "highlight.js": 83.5
+      },
+      "erlang": {
+        "tokens": 64041,
+        "unseen": true,
+        "inkling": 71.3,
+        "prism": 91.4,
+        "highlight.js": 84.4
+      },
+      "julia": {
+        "tokens": 60622,
+        "unseen": true,
+        "inkling": 83.3,
+        "prism": 88.1,
+        "highlight.js": 79.6
+      },
+      "nim": {
+        "tokens": 51052,
+        "unseen": true,
+        "inkling": 85.3,
+        "prism": 92.2,
+        "highlight.js": 79.8
+      }
+    }
+  },
+  "speed": {
+    "date": "2026-12-08",
+    "chars": 5000000,
+    "machine": "Apple M4",
+    "method": "median warmed run, node + dawn for webgpu; inkling (cpu) extrapolated from 200k chars",
+    "ms": {
+      "tokenize": 129,
+      "inkling": 278,
+      "prism": 1429,
+      "highlight.js": 736,
+      "shiki": 5055,
+      "inkling (cpu)": 52350
+    }
+  },
+  "size": {
+    "date": "2026-12-08",
+    "method": "minified browser bundle, brotli 11. libraries with typescript, javascript, python, rust, go, css; inkling with every language",
+    "bytes": {
+      "inkling": 5869,
+      "highlight.js": 16360,
+      "prism": 8972,
+      "shiki": 233894,
+      "inkling weights": 29469
+    },
+    "hash_buckets": 512
+  }
+}
