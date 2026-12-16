@@ -61,7 +61,7 @@ dd {
   margin: 0;
 }
 
-/* header: name and one line, links pushed right */
+/* header: set like a post on the main site, the github link pushed right */
 header {
   display: flex;
   justify-content: space-between;
@@ -69,14 +69,23 @@ header {
   gap: 24px;
 }
 h1 {
-  margin: 0 0 2px;
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-header nav {
-  padding-top: 4px;
+header .meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fragment Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--faint);
 }
 
 .intro {
