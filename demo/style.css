@@ -37,11 +37,8 @@ body {
   margin: 0;
 }
 
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 96px 24px 80px;
-}
+/* the page sits in the site's shell from /shared/nav.css, in the same 600px column as
+   every other page, so the sidebar doesn't move when you come here */
 
 a {
   color: inherit;
@@ -275,9 +272,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-  main {
-    padding: 56px 20px 64px;
-  }
   .editor pre,
   .editor textarea {
     font-size: 12px;
@@ -1027,7 +1021,7 @@ h2:hover .anchor,
   transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-/* contents, in the left margin when there's room for it */
+/* contents, in the right margin when there's room for it; the site nav has the left */
 .toc {
   display: none;
 }
@@ -1035,8 +1029,8 @@ h2:hover .anchor,
   .toc {
     display: block;
     position: fixed;
-    top: 96px;
-    left: calc(50% - 360px - 200px);
+    top: 112px;
+    left: calc(50% + 300px + 56px);
     width: 168px;
     font-size: 13px;
     line-height: 18px;

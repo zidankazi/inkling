@@ -21,11 +21,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Schibsted+Grotesk:ital,wght@0,400..600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,200..800&family=Schibsted+Grotesk:ital,wght@0,400..600;1,400&display=swap"
     />
+    <!-- the site's sidebar, served by the main site so both stay in step -->
+    <link rel="stylesheet" href="/shared/nav.css" vite-ignore />
+    <script src="/shared/nav.js" vite-ignore></script>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="shell">
+    <nav class="nav" aria-label="Pages">
+      <div class="links">
+        <a href="/">About</a>
+        <a href="/writing" aria-current="true"><span class="nav-dot" aria-hidden="true"></span>Writing</a>
+        <a href="/projects">Projects</a>
+      </div>
+      <p class="clock" title="Local time in Hoboken"><time id="clock">&nbsp;</time></p>
+    </nav>
     <main>
       <header>
         <div>
@@ -259,10 +271,11 @@
       </article>
 
       <footer class="muted">
-        <a target="_blank" rel="noopener noreferrer" href="https://zidankazi.com">Zidan Kazi</a>
+        <a href="/">Zidan Kazi</a>
         <span>Inspired by <a target="_blank" rel="noopener noreferrer" href="https://github.com/vercel-labs/gpu-lexer">gpu-lexer</a></span>
       </footer>
     </main>
+    </div>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

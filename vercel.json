@@ -3,5 +3,6 @@
   "framework": null,
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
-  "redirects": [{ "source": "/", "destination": "/inkling/", "permanent": false }]
+  "redirects": [{ "source": "/", "destination": "/inkling/", "permanent": false }],
+  "rewrites": [{ "source": "/shared/:path*", "destination": "https://www.zidankazi.com/shared/:path*" }]
 }
