@@ -270,14 +270,19 @@ header .meta {
   max-width: 500px;
 }
 
+/* a short rule and the credit, like the end of an article */
 footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
   margin-top: 64px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
   font-size: 13px;
+  color: var(--muted);
+}
+footer::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-bottom: 16px;
+  background: var(--faint);
 }
 
 @media (max-width: 640px) {
@@ -292,10 +297,6 @@ footer {
   }
   .notes dd + dt {
     margin-top: 14px;
-  }
-  footer {
-    flex-direction: column;
-    gap: 4px;
   }
 }
 
