@@ -236,8 +236,8 @@
           channels hurt: at 16 instead of 32 it lost almost 3 points. So the tables shrank and the channels stayed.
         </p>
         <p>
-          Rounding to 8&nbsp;bits changed nothing, but 4&nbsp;bits cost more than a point. Two ideas from Shu Ding’s
-          <a target="_blank" rel="noopener noreferrer" href="https://github.com/vercel-labs/gpu-lexer/blob/main/architecture.md">notes on gpu-lexer</a>
+          Rounding to 8&nbsp;bits changed nothing, but 4&nbsp;bits cost more than a point. Two ideas from Vercel engineer Shu Ding’s
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/vercel-labs/gpu-lexer/blob/main/architecture.md">notes</a> on gpu-lexer
           fixed that. Compression only cares how many different values show up, so one scale for a whole table beats
           one per row. And a model that trains with its weights already rounded learns to work around the rounding.
         </p>
